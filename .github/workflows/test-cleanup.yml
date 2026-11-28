@@ -21,7 +21,7 @@ jobs:
           persist-credentials: false
 
       - name: Run refactoring action
-        uses: nbauma109/refactoring-cleanup-action@6cb57ea52b5c8547196dadea75004c430b2a3ee0
+        uses: nbauma109/refactoring-cleanup-action@02480443751c75e924d1036645e89d72d2e4f381
         with:
           project_root: sample-project
           source_level: "21"
