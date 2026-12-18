@@ -35,19 +35,18 @@ import java.io.InputStream;
  * Keep the JavaDoc.
  */
 @Deprecated
-abstract public interface ObsoleteRedundantModifiersSample {
+public interface ObsoleteRedundantModifiersSample {
     /**
      * Keep the JavaDoc.
      */
-    @Deprecated
-    abstract interface RemoveAbstractModifier {
+    @Deprecated interface RemoveAbstractModifier {
+    }
+
+    @Deprecated interface RemoveStaticModifier {
     }
 
     @Deprecated
-    static interface RemoveStaticModifier {
-    }
-
-    abstract public interface RefactorUnorderedSubInterface {
+    public interface RefactorUnorderedSubInterface {
     }
 
     @Deprecated
@@ -62,10 +61,11 @@ abstract public interface ObsoleteRedundantModifiersSample {
     abstract @interface DoNotRefactorAnnotation {
     }
 
-    public static final String MY_FIELD = "";
+    @Deprecated String MY_FIELD = "";
 
-    abstract public void removeAbstractAndPublicModifier(final String removeFinalModifier);
+    @Deprecated void removeAbstractAndPublicModifier(final String removeFinalModifier);
 
+    @Deprecated
     abstract static public class FixModifierOrderSampleClass implements Closeable {
 
         final public static String MY_FIELD = "";
@@ -94,21 +94,23 @@ abstract public interface ObsoleteRedundantModifiersSample {
         }
     }
 
+    @Deprecated
     static public abstract class AbstractSampleClass {
     }
 
+    @Deprecated
     class Sample {
-        private static final void refactorIt(){};
-        private final void refactorIt2(){};
+        private static final void refactorIt(){}
+        private final void refactorIt2(){}
 
-        final void doNotRefactor(){};
-        private void doNotRefactor2(){};
+        final void doNotRefactor(){}
+        private void doNotRefactor2(){}
     }
 
-    static public enum RemoveStaticSampleEnum {
+    public enum RemoveStaticSampleEnum {
         VALUE1("1"), VALUE2("2");
 
-        private RemoveStaticSampleEnum(String string) {
+        RemoveStaticSampleEnum(String string) {
         }
     }
 
@@ -116,6 +118,7 @@ abstract public interface ObsoleteRedundantModifiersSample {
         abstract public int fixModifierOrder();
     }
 
+    @Deprecated
     final class Class {
         protected String refactorThisField = "someStr";
 
@@ -123,10 +126,12 @@ abstract public interface ObsoleteRedundantModifiersSample {
 
         protected void doIt(){}
 
-        protected final void doItThisWay(){}
+        protected void doItThisWay(){}
     }
 
+    @Deprecated
     final class InheritedClass<E> extends javax.swing.JComboBox<E> {
+        private static final long serialVersionUID = 1L;
         protected String refactorThisField = "someStr";
 
         protected InheritedClass(boolean isActive) {}
@@ -135,6 +140,7 @@ abstract public interface ObsoleteRedundantModifiersSample {
         protected void fireActionEvent() {}
     }
 
+    @Deprecated
     class DoNotRefactorNonFinalClass {
         protected String doNotRefactorThisField = "someStr";
 
@@ -143,10 +149,12 @@ abstract public interface ObsoleteRedundantModifiersSample {
         protected final void doIt(){}
     }
 
+    @Deprecated
     default void doNotRemoveFinalModifierOnDefaultMethod(final String doNotRemoveFinalModifier) {
         System.out.println(doNotRemoveFinalModifier);
     }
 
+    @Deprecated
     static void doNotRemoveFinalModifierOnStaticMethod(final String doNotRemoveFinalModifier) {
         System.out.println(doNotRemoveFinalModifier);
     }
